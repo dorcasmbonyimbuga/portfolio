@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Complet</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #8a2be2;
+      --secondary-color: #00ffff;
+      --active-color: #ff9800;
+      --bg-dark: #121212;
+      --bg-light: #ffffff;
+      --text-dark: #000000;
+      --text-light: #ffffff;
+    }
+    [data-theme="dark"] { --bg-color: var(--bg-dark); --text-color: var(--text-light); }
+    [data-theme="light"] { --bg-color: var(--bg-light); --text-color: var(--text-dark); }
+    body { background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.3s, color 0.3s; }
+    nav .nav-link.active { color: var(--active-color) !important; border-bottom: 3px solid var(--active-color); font-weight: bold; transition: 0.3s; }
+    nav .nav-link { transition: color 0.3s, border-bottom 0.3s; }
+    section { padding: 80px 0; position: relative; }
+    .section-separator { height: 50px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.15)); }
+    #home { background: url('assets/bg-code.jpg') center/cover no-repeat; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+    #about, #skills, #projects, #contact { border-left: 5px solid var(--primary-color); padding-left: 20px; box-shadow: inset 0 0 10px rgba(0,0,0,0.15); border-radius: 8px; }
+    .skill-bar { background: rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; margin-bottom: 10px; }
+    .skill-bar-fill { background: var(--primary-color); height: 20px; width: 0; transition: width 1s ease-in-out; }
+    .project-card { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .contact-info i { color: var(--primary-color); margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Mon Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Compétences</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="btn btn-outline-light ms-3"><i class="fas fa-adjust"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home">
+    <div class="container">
+      <h1>Bienvenue sur mon portfolio</h1>
+      <p>Développeuse Web / Mobile / Full-stack</p>
+    </div>
+  </section>
+  <div class="section-separator"></div>
+
+  <section id="about">
+    <div class="container">
+      <h2>À propos</h2>
+      <p>Passionnée par la création de solutions innovantes, je suis spécialisée dans le développement web, mobile et desktop. Mon objectif est d’offrir des expériences utilisateurs intuitives et performantes.</p>
+    </div>
+  </section>
+  <div class="section-separator"></div>
+
+  <section id="skills">
+    <div class="container">
+      <h2>Compétences</h2>
+      <h5>Web</h5><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+      <h5>Mobile</h5><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+      <h5>Desktop - Java</h5><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+      <h5>Desktop - VB.NET</h5><div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+      <h5>Desktop - C#</h5><div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
+    </div>
+  </section>
+  <div class="section-separator"></div>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projets</h2>
+      <div class="project-card">
+        <h5>Application E-commerce</h5>
+        <p>Développement complet avec Laravel & Vue.js, intégrant paiement en ligne et gestion d’inventaire.</p>
+      </div>
+      <div class="project-card">
+        <h5>Application Mobile Fitness</h5>
+        <p>Application Flutter avec suivi d’exercices, conseils nutritionnels et notifications push.</p>
+      </div>
+    </div>
+  </section>
+  <div class="section-separator"></div>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-info mb-4">
+        <p><i class="fas fa-envelope"></i> email@example.com</p>
+        <p><i class="fas fa-phone"></i> +243 000 000 000</p>
+        <p><i class="fas fa-map-marker-alt"></i> Kinshasa, RDC</p>
+      </div>
+      <form>
+        <input class="form-control mb-2" placeholder="Nom" required>
+        <input class="form-control mb-2" placeholder="Email" type="email" required>
+        <textarea class="form-control mb-2" placeholder="Message" required></textarea>
+        <button class="btn btn-primary">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="text-center py-4" style="background: var(--bg-color); border-top: 1px solid rgba(255,255,255,0.1);">
+    <p>&copy; 2025 Mon Portfolio. Tous droits réservés.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    if(localStorage.getItem('theme')) root.setAttribute('data-theme', localStorage.getItem('theme'));
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('section').forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 100;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
+        if (top >= offset && top < offset + height) {
+          document.querySelectorAll('nav .nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - MBONYIMBUGA PROMESSE Dorcas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --accent: #00d4a4;
+      --bg-dark: #121212;
+      --bg-light: #f8f9fa;
+      --text-dark: #1a1a1a;
+      --text-light: #f8f9fa;
+    }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0.8rem 1.5rem;
+    }
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin: 0 1rem;
+      position: relative;
+    }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .toggle-theme {
+      background: none;
+      border: 1px solid var(--accent);
+      padding: 5px 10px;
+      color: var(--accent);
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: var(--accent);
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 5rem;
+    }
+    .hero img {
+      width: 250px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+    }
+    .skills .bar {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .skills .bar-fill {
+      background: var(--accent);
+      height: 10px;
+      width: 0;
+      transition: width 1.5s ease;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    /* Light mode */
+    body.light {
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+    body.light nav {
+      background: rgba(255,255,255,0.85);
+    }
+    body.light nav a {
+      color: var(--text-dark);
+    }
+    body.light nav a.active::after {
+      background: var(--accent);
+    }
+    body.light .project-card {
+      background: #fff;
+    }
+    body.light footer {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><strong>Portfolio</strong></div>
+    <div>
+      <a href="#about" class="active">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="toggle-theme"><i class="fas fa-adjust"></i></button>
+  </nav>
+</header>
+
+<section id="about" class="hero">
+  <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e" alt="Portrait">
+  <div>
+    <h1>MBONYIMBUGA PROMESSE Dorcas</h1>
+    <p>Développeuse web passionnée, spécialisée dans la création de solutions modernes et performantes. J'aime transformer des idées en expériences numériques élégantes et intuitives.</p>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <h2>Compétences</h2>
+  <div>
+    <p>HTML & CSS</p>
+    <div class="bar"><div class="bar-fill" data-percent="90%"></div></div>
+    <p>JavaScript</p>
+    <div class="bar"><div class="bar-fill" data-percent="85%"></div></div>
+    <p>PHP & MySQL</p>
+    <div class="bar"><div class="bar-fill" data-percent="80%"></div></div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section">
+  <h2>Projets</h2>
+  <div class="projects">
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Projet 1">
+      <div style="padding: 1rem;">
+        <h3>Site e-commerce</h3>
+        <p>Développement complet d'une boutique en ligne moderne avec gestion des paiements.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Projet 2">
+      <div style="padding: 1rem;">
+        <h3>Application de gestion</h3>
+        <p>Outil personnalisé pour la gestion des stocks et des ventes en temps réel.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Projet 3">
+      <div style="padding: 1rem;">
+        <h3>Portfolio personnel</h3>
+        <p>Création d'un site portfolio professionnel pour mettre en valeur compétences et projets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p><i class="fas fa-envelope"></i> email@example.com</p>
+  <p><i class="fas fa-phone"></i> +243 000 000 000</p>
+</section>
+
+<footer>
+  &copy; 2025 MBONYIMBUGA PROMESSE Dorcas - Tous droits réservés
+</footer>
+
+<script>
+  // Toggle light/dark mode
+  document.querySelector(".toggle-theme").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+  });
+  
+  // Active nav link on scroll
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll("nav a");
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 80;
+      if (pageYOffset >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === "#" + current) {
+        link.classList.add("active");
+      }
+    });
+  });
+
+  // Animate skill bars
+  const skillBars = document.querySelectorAll(".bar-fill");
+  window.addEventListener("scroll", () => {
+    skillBars.forEach(bar => {
+      const rect = bar.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 50) {
+        bar.style.width = bar.getAttribute("data-percent");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+:root {
+  /* Mode sombre par défaut */
+  --bg: #0f172a;
+  --surface: #111827;
+  --card: #0b1220;
+  --muted: #9CA3AF;
+  --text: #E5E7EB;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --soft: rgba(124, 58, 237, .12);
+  --soft-2: rgba(6, 182, 212, .12);
+  --border: rgba(255,255,255,.12);
+}
+
+body.light {
+  --bg: #ffffff;
+  --surface: #f8f9fa;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #1f2937;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --soft: rgba(124, 58, 237, .08);
+  --soft-2: rgba(6, 182, 212, .08);
+  --border: rgba(0,0,0,.08);
+}
+
+/* Arrière-plan général */
+body {
+  background: radial-gradient(1200px 800px at 10% -10%, var(--soft) 0, transparent 60%),
+              radial-gradient(1000px 600px at 100% 20%, var(--soft-2) 0, transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background-image: url('/assets/img/imgCode.avif'); /* image de fond */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.5); /* voile sombre */
+  z-index: 0;
+}
+
+.hero > .container {
+  position: relative; /* Pour que le contenu soit au-dessus du voile */
+  z-index: 1;
+}
+
+/* Avatar et photo */
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,.2);
+}
+
+/* Mode clair spécifique */
+body.light .hero::before {
+  background: rgba(255,255,255,.2); /* voile clair */
+}
+
+body.light .avatar {
+  border-color: rgba(0,0,0,.2);
+}
+
+/* Boutons dans le hero */
+.hero .btn-accent {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+}
+.hero .btn-accent:hover {
+  opacity: 0.9;
+}
+
+/* Texte du hero */
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.typed-cursor {
+  color: var(--accent);
+}
+
+/* Glass box autour de la photo */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+}
+body.light .glass {
+  background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.02));
+  border: 1px solid var(--border);
+}
+
+/* Texte spécifique du hero */
+.hero p.section-sub,
+.hero .glass p {
+  color: var(--muted); /* par défaut mode sombre */
+}
+
+/* Mode clair : forcer le texte en blanc */
+body.light .hero p.section-sub,
+body.light .hero .glass p {
+  color: #ffffff;
+}
+
+
+/* NAV-LINKS */
+.nav-link {
+  color: var(--text);
+  position: relative;
+  transition: color .2s ease;
+}
+
+/* Souligner ou indiquer la section active */
+.nav-link::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background: var(--accent-2);
+  transition: width .3s;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Option pour changer légèrement la couleur du texte actif */
+.nav-link.active {
+  color: var(--accent-2);
+}
+
+/* Light mode spécifique */
+body.light .nav-link {
+  color: var(--text);
+}
+
+body.light .nav-link.active {
+  color: var(--accent-2);
+}
+
+/* Dark mode spécifique (si besoin) */
+body:not(.light) .nav-link.active {
+  color: var(--accent-2);
+}
+
+/* NAV */
+.navbar {
+  background: var(--surface);
+}
+.nav-link {
+  color: var(--text);
+  transition: color .2s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-2);
+}
+
+/* CARTES */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.card .card-text {
+  color: var(--muted);
+}
+.card:hover {
+  transform: translateY(-4px);
+  transition: transform .25s;
+}
+
+/* BOUTONS */
+.btn-accent {
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  border: none;
+  color: white;
+}
+.btn-outline-light {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+body.light .btn-outline-light {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-outline-light:hover {
+  background: var(--accent);
+  color: white !important;
+}
+
+/* FORMULAIRE */
+.form-control, .form-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(124,58,237,.2);
+}
+
+/* FOOTER */
+footer {
+  background: var(--surface);
+  color: var(--muted);
+}
+.footer-link {
+  color: var(--muted);
+}
+.footer-link:hover {
+  color: var(--accent-2);
+}
+
+/* CAROUSEL INDICATEURS */
+.carousel-indicators [data-bs-target] {
+  background-color: var(--muted);
+}
+.carousel-indicators .active {
+  background-color: var(--accent);
+}
+
+/* BADGE GLASS */
+.badge-glass {
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+}
+body.light .badge-glass {
+  background: rgba(0,0,0,.05);
+  border: 1px solid var(--border);
+}
+
+/* Ajustement des titres & sous-textes */
+.section-title {
+  color: var(--text);
+}
+.section-sub {
+  color: var(--muted);
+}

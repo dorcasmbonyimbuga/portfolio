@@ -79,7 +79,7 @@ body.dark .logo .logo-text {
   min-height: 92vh;
   display: flex;
   align-items: center;
-  background-image: url('/assets/img/imgCode.avif'); /* image de fond */
+  background-image: url('./../img/imgCode.avif'); /* image de fond */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

@@ -34,6 +34,45 @@ body {
 }
 
 
+/* logo */
+/* Taille du logo */
+/* .logo {
+  width: 200px;
+  height: 45px;
+} */
+
+/* Mode clair (fond blanc, texte noir ou bleu) */
+body.light .logo .logo-bg {
+  fill: #ffffff; /* fond de l’icône */
+  stroke: #000000; /* bord */
+  stroke-width: 2;
+}
+body.light .logo .logo-icon {
+  fill: #1E3A8A; /* bleu foncé */
+  font-size: 24px;
+  font-family: monospace;
+}
+body.light .logo .logo-text {
+  fill: #000000; /* texte noir */
+  font-size: 28px;
+  font-weight: bold;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Mode sombre (fond blanc et texte blanc) */
+body.dark .logo .logo-bg {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+body.dark .logo .logo-icon {
+  fill: #06B6D4; /* turquoise */
+}
+body.dark .logo .logo-text {
+  fill: #ffffff;
+}
+
+
 /* ================= HERO ================= */
 .hero {
   position: relative;
@@ -119,6 +158,27 @@ body.light .glass {
 body.light .hero p.section-sub,
 body.light .hero .glass p {
   color: #ffffff;
+}
+/* Photo a propos de moi */
+/* Bloc image du hero (spécifique à cette section) */
+.about-photo {
+  width: 100%;
+  max-width: 400px;   /* tu ajustes selon ton design */
+  aspect-ratio: 3/4;  /* format portrait adapté à ta photo */
+  margin: 0 auto;     /* centré */
+  overflow: hidden;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* garde le bon cadrage */
+  object-position: center;
+  border-radius: 20px;
 }
 
 
